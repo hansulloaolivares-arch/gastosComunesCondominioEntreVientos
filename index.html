@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gastos Comunes - Condominio Entre Vientos</title>
+    <style>
+        /* Modern Architecture Stylesheet */
+        :root {
+            --primary-color: #1e3a8a; /* Azul institucional */
+            --secondary-color: #0d9488; /* Verde azulado / Gestión */
+            --bg-color: #f8fafc; /* Gris ultra claro */
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Corporativo */
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1.25rem 2rem;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05);
+        }
+
+        .header-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: -0.025em;
+        }
+
+        .brand p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #f0fdf4;
+            color: #166534;
+            padding: 0.375rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: 1px solid #bbf7d0;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        /* Contenedor del Dashboard */
+        main {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1600px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dashboard-wrapper {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative;
+            flex: 1;
+            min-height: 70vh; /* Asegura un tamaño adecuado por defecto */
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Iframe con CSS Responsivo Avanzado */
+        .dashboard-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Footer Informativo */
+        footer {
+            padding: 1.5rem 2rem;
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            background-color: var(--card-bg);
+            border-top: 1px solid #e2e8f0;
+            margin-top: auto;
+        }
+
+        /* Optimización móvil */
+        @media (max-width: 768px) {
+            main { padding: 1rem; }
+            header { padding: 1rem; }
+            .brand h1 { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="brand">
+                <h1>Condominio Entre Vientos</h1>
+                <p>Panel de Control Financiero y Gastos Comunes</p>
+            </div>
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span>Sincronizado con Looker Studio</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="dashboard-wrapper">
+            <!-- Inserción del Iframe de Looker Studio del Usuario -->
+            <iframe 
+                src="https://datastudio.google.com/embed/reporting/60ac7dff-8929-4978-8154-361d69c4ce6f/page/lUDEF" 
+                allowfullscreen 
+                sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
+            </iframe>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Administración Condominio Entre Vientos. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        /**
+         * Watchdog / Script de actualización automatizado.
+         * Evita la expiración de la sesión del token de Looker Studio
+         * y fuerza la descarga de caché fresca cada 15 minutos (900000ms).
+         */
+        setInterval(function() {
+            const iframe = document.querySelector('.dashboard-wrapper iframe');
+            if (iframe) {
+                console.log('[System Watchdog]: Forzando refresco de datos en Iframe...');
+                iframe.src = iframe.src;
+            }
+        }, 900000); 
+    </script>
+</body>
+</html>
